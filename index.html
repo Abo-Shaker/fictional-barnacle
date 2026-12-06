@@ -365,20 +365,96 @@
     border: 0;
   }
 
+  .video-expand-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #10b981, #06b6d4);
+    border: 0;
+    color: #041019;
+    font-family: "Noto Sans Arabic", "JetBrains Mono", sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+    transition: transform 0.2s, filter 0.2s;
+  }
+
+  .video-expand-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+  }
+
+  .video-shell.is-expanded-mobile {
+    position: fixed;
+    inset: 0;
+    z-index: 1400;
+    margin: 0;
+    border-radius: 0;
+    border: 0;
+    padding: 56px 10px 14px;
+    background: #04070f;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .video-shell.is-expanded-mobile .video-frame-wrap {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    padding-top: 0;
+    aspect-ratio: auto;
+    border-radius: 12px;
+  }
+
+  .video-shell.is-expanded-mobile .video-toolbar {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+
+  .video-close-expand {
+    display: none;
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 1450;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid rgba(52, 211, 153, 0.55);
+    color: #f8fafc;
+    font-family: "Noto Sans Arabic", "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .video-shell.is-expanded-mobile .video-close-expand {
+    display: inline-flex;
+  }
+
   @media (max-width: 768px) {
     #cppView {
-      padding: 66px 14px 40px;
+      padding: 62px 10px 32px;
     }
 
     .video-shell {
-      padding: 12px;
-      border-radius: 18px;
+      padding: 8px;
+      border-radius: 16px;
     }
 
     .video-frame-wrap {
       padding-top: 0;
       aspect-ratio: 9 / 16;
-      max-height: 74dvh;
+      height: 76dvh;
+      max-height: 76dvh;
+      width: 100%;
       margin: 0 auto;
     }
 
@@ -387,7 +463,8 @@
       align-items: stretch;
     }
 
-    .drive-open-link {
+    .drive-open-link,
+    .video-expand-btn {
       justify-content: center;
       width: 100%;
     }
@@ -1438,15 +1515,15 @@
         </button>
         <button class="topic-card cpp-card" id="openCppCard" type="button">
           <div>
-            <span class="topic-tag">MODULE 03 · C++ PROGRAMMING</span>
-            <h2>C++ Fundamentals</h2>
-            <p>
-              شرح عملي ومبسط لأساسيات لغة C++ — البداية مع الكود، المتغيرات، الإدخال والإخراج، والتفكير البرمجي خطوة بخطوة بالفيديو.
+            <span class="topic-tag">MODULE 03 · C++</span>
+            <h2>أساسيات C++</h2>
+            <p dir="rtl" style="font-family:'Noto Sans Arabic','Inter',sans-serif;">
+              ابدأ صح في C++ — الكود، المتغيرات، والتفكير البرمجي ببساطة وبالفيديو.
             </p>
           </div>
           <div class="topic-meta">
-            <span>Video Lesson · شرح عمر شاكر</span>
-            <span class="topic-cta">Watch Lesson →</span>
+            <span>فيديو · عمر شاكر</span>
+            <span class="topic-cta">اتفرج دلوقتي →</span>
           </div>
         </button>
       </div>
@@ -2795,16 +2872,17 @@ pass3| 4 |  6   | 4 &lt;= 3 (No -&gt; Out)</pre>
     <button class="back-to-hub-btn" data-back-hub type="button">← Back to Hub</button>
 
     <div class="cpp-container">
-      <header class="cpp-header">
-        <div class="cpp-kicker">MODULE 03 · C++ PROGRAMMING · VIDEO LESSON</div>
-        <h1><span>C++ Fundamentals</span> · أساسيات لغة C++</h1>
-        <p dir="rtl" style="font-family:'Noto Sans Arabic','Inter',sans-serif;color:var(--hub-muted);font-size:16px;line-height:1.7;">
-          شرح مبسط وعملي لأساسيات لغة C++ مع <strong style="color:var(--hub-text);">عمر شاكر</strong> — ركّز في تسلسل الأفكار وطريقة كتابة أول كود وفهمه بعمق.
+      <header class="cpp-header" dir="rtl" style="font-family:'Noto Sans Arabic','Inter',sans-serif;">
+        <div class="cpp-kicker" dir="ltr">MODULE 03 · C++ · عمر شاكر</div>
+        <h1><span>أساسيات C++</span> من الصفر</h1>
+        <p style="color:var(--hub-muted);font-size:16px;line-height:1.6;">
+          افهم الكود بيتكتب إزاي خطوة بخطوة مع <strong style="color:var(--hub-text);">عمر شاكر</strong>.
         </p>
       </header>
 
-      <div class="video-shell">
-        <div class="video-frame-wrap">
+      <div class="video-shell" id="cppVideoShell">
+        <button type="button" class="video-close-expand" id="cppCloseExpandBtn">✕ تصغير</button>
+        <div class="video-frame-wrap" id="cppVideoWrap">
           <iframe
             id="cppDriveFrame"
             src="https://drive.google.com/file/d/1xGSuAQC3flic5beT8AViqQE2Kc-r7Hbv/preview"
@@ -2815,18 +2893,18 @@ pass3| 4 |  6   | 4 &lt;= 3 (No -&gt; Out)</pre>
         </div>
 
         <div class="video-toolbar">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--hub-muted);">
-            Instructor: <strong style="color:#34d399;">Omar Shaker</strong> · C++ Series
-          </div>
+          <button type="button" class="video-expand-btn" id="cppExpandBtn">
+            ⛶ تكبير الفيديو ملء الشاشة
+          </button>
           <a class="drive-open-link" href="https://drive.google.com/file/d/1xGSuAQC3flic5beT8AViqQE2Kc-r7Hbv/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
-            ↗ فتح الفيديو في نافذة مستقلة (Google Drive)
+            ↗ فتح على Google Drive
           </a>
         </div>
       </div>
 
-      <div dir="rtl" style="padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,rgba(16,185,129,0.09),rgba(34,211,238,0.09));border:1px solid rgba(251,191,36,0.3);color:#fef3c7;font-family:'Noto Sans Arabic','Inter',sans-serif;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-        <span>🤍 بعد اذنك يحبيب قلبي متنساش تدعي لوالدتي بالرحمة والمغفرة</span>
-        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6ee7b7;">Prepared by Omar Shaker</span>
+      <div dir="rtl" style="padding:12px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(16,185,129,0.09),rgba(34,211,238,0.09));border:1px solid rgba(251,191,36,0.3);color:#fef3c7;font-family:'Noto Sans Arabic','Inter',sans-serif;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <span>🤍 متنساش تدعي لوالدتي بالرحمة والمغفرة</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6ee7b7;">Omar Shaker</span>
       </div>
     </div>
   </section>
@@ -2862,15 +2940,51 @@ pass3| 4 |  6   | 4 &lt;= 3 (No -&gt; Out)</pre>
         switchView(nsView);
       });
 
+      const cppShell = document.getElementById('cppVideoShell');
+      const cppWrap = document.getElementById('cppVideoWrap');
+      const cppExpandBtn = document.getElementById('cppExpandBtn');
+      const cppCloseExpandBtn = document.getElementById('cppCloseExpandBtn');
+
+      function openCppFullscreen() {
+        const isMobile = window.matchMedia('(max-width: 768px)').matches;
+        if (isMobile && cppShell) {
+          cppShell.classList.add('is-expanded-mobile');
+        }
+        const target = cppWrap || cppShell;
+        if (target && target.requestFullscreen && !document.fullscreenElement) {
+          target.requestFullscreen().catch(() => {});
+        }
+      }
+
+      function closeCppFullscreen() {
+        if (cppShell) cppShell.classList.remove('is-expanded-mobile');
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      if (cppExpandBtn) cppExpandBtn.addEventListener('click', openCppFullscreen);
+      if (cppCloseExpandBtn) cppCloseExpandBtn.addEventListener('click', closeCppFullscreen);
+
+      document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement && cppShell) {
+          cppShell.classList.remove('is-expanded-mobile');
+        }
+      });
+
       document.getElementById('openCppCard').addEventListener('click', () => {
         switchView(cppView);
+        if (window.matchMedia('(max-width: 768px)').matches && cppShell) {
+          cppShell.classList.add('is-expanded-mobile');
+          if (cppWrap && cppWrap.requestFullscreen && !document.fullscreenElement) {
+            cppWrap.requestFullscreen().catch(() => {});
+          }
+        }
       });
 
       document.querySelectorAll('[data-back-hub]').forEach(btn => {
         btn.addEventListener('click', () => {
-          if (document.fullscreenElement && document.exitFullscreen) {
-            document.exitFullscreen().catch(() => {});
-          }
+          closeCppFullscreen();
           switchView(hubView);
         });
       });
