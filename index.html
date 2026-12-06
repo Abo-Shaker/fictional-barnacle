@@ -152,7 +152,7 @@
 
   .hub-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 24px;
   }
 
@@ -269,6 +269,132 @@
   .numsys-card .topic-cta {
     color: #c084fc;
     font-weight: 700;
+  }
+
+  
+  /* C++ Card & View Styling */
+  .topic-card.cpp-card::before {
+    background: radial-gradient(420px 220px at 80% 10%, rgba(16, 185, 129, 0.16), transparent 70%);
+  }
+
+  .topic-card.cpp-card:hover {
+    border-color: rgba(16, 185, 129, 0.55);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 32px rgba(16, 185, 129, 0.16);
+  }
+
+  .cpp-card .topic-tag {
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.32);
+  }
+
+  .cpp-card .topic-cta {
+    color: #34d399;
+    font-weight: 700;
+  }
+
+  #cppView {
+    background:
+      radial-gradient(920px 520px at 15% 10%, rgba(16, 185, 129, 0.13), transparent 62%),
+      radial-gradient(860px 500px at 85% 88%, rgba(34, 211, 238, 0.13), transparent 62%),
+      var(--hub-bg);
+    padding: 74px 24px 56px;
+  }
+
+  .cpp-container {
+    max-width: 1040px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cpp-header {
+    margin-bottom: 28px;
+  }
+
+  .cpp-kicker {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #34d399;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+
+  .cpp-header h1 {
+    font-size: clamp(28px, 4.5vw, 44px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+
+  .cpp-header h1 span {
+    background: linear-gradient(90deg, #34d399, #22d3ee);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .video-shell {
+    background: linear-gradient(165deg, rgba(21, 26, 41, 0.96), rgba(14, 18, 30, 0.98));
+    border: 1px solid rgba(16, 185, 129, 0.32);
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 36px rgba(16, 185, 129, 0.1);
+    margin-bottom: 24px;
+  }
+
+  .video-frame-wrap {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #060911;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+  }
+
+  .video-frame-wrap iframe,
+  .video-frame-wrap video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .video-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--hub-border);
+  }
+
+  .drive-open-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    color: #6ee7b7;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .drive-open-link:hover {
+    background: rgba(16, 185, 129, 0.24);
+    transform: translateY(-1px);
   }
 
   /* Back to Hub floating button inside lecture views */
@@ -1280,6 +1406,19 @@
           <div class="topic-meta">
             <span>16 Slides + 8-Bit Lab</span>
             <span class="topic-cta">Open Deck →</span>
+          </div>
+        </button>
+        <button class="topic-card cpp-card" id="openCppCard" type="button">
+          <div>
+            <span class="topic-tag">MODULE 03 · C++ PROGRAMMING</span>
+            <h2>C++ Fundamentals</h2>
+            <p>
+              شرح عملي ومبسط لأساسيات لغة C++ — البداية مع الكود، المتغيرات، الإدخال والإخراج، والتفكير البرمجي خطوة بخطوة بالفيديو.
+            </p>
+          </div>
+          <div class="topic-meta">
+            <span>Video Lesson · شرح عمر شاكر</span>
+            <span class="topic-cta">Watch Lesson →</span>
           </div>
         </button>
       </div>
@@ -2620,6 +2759,50 @@ pass3| 4 |  6   | 4 &lt;= 3 (No -&gt; Out)</pre>
     </div>
   </section>
 
+
+  <!-- =========================================================
+       VIEW 3: C++ PROGRAMMING VIDEO LESSON
+       ========================================================= -->
+  <section id="cppView" class="app-view" aria-label="C++ Programming Lesson">
+    <button class="back-to-hub-btn" data-back-hub type="button">← Back to Hub</button>
+
+    <div class="cpp-container">
+      <header class="cpp-header">
+        <div class="cpp-kicker">MODULE 03 · C++ PROGRAMMING · VIDEO LESSON</div>
+        <h1><span>C++ Fundamentals</span> · أساسيات لغة C++</h1>
+        <p dir="rtl" style="font-family:'Noto Sans Arabic','Inter',sans-serif;color:var(--hub-muted);font-size:16px;line-height:1.7;">
+          شرح مبسط وعملي لأساسيات لغة C++ مع <strong style="color:var(--hub-text);">عمر شاكر</strong> — ركّز في تسلسل الأفكار وطريقة كتابة أول كود وفهمه بعمق.
+        </p>
+      </header>
+
+      <div class="video-shell">
+        <div class="video-frame-wrap">
+          <iframe
+            id="cppDriveFrame"
+            src="https://drive.google.com/file/d/1xGSuAQC3flic5beT8AViqQE2Kc-r7Hbv/preview"
+            allow="autoplay; fullscreen"
+            allowfullscreen
+            title="C++ Video Lesson — Omar Shaker">
+          </iframe>
+        </div>
+
+        <div class="video-toolbar">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--hub-muted);">
+            Instructor: <strong style="color:#34d399;">Omar Shaker</strong> · C++ Series
+          </div>
+          <a class="drive-open-link" href="https://drive.google.com/file/d/1xGSuAQC3flic5beT8AViqQE2Kc-r7Hbv/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+            ↗ فتح الفيديو في نافذة مستقلة (Google Drive)
+          </a>
+        </div>
+      </div>
+
+      <div dir="rtl" style="padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,rgba(16,185,129,0.09),rgba(34,211,238,0.09));border:1px solid rgba(251,191,36,0.3);color:#fef3c7;font-family:'Noto Sans Arabic','Inter',sans-serif;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <span>🤍 بعد اذنك يحبيب قلبي متنساش تدعي لوالدتي بالرحمة والمغفرة</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6ee7b7;">Prepared by Omar Shaker</span>
+      </div>
+    </div>
+  </section>
+
   <script>
     /* =========================================================
        PLATFORM ROUTER & VIEW CONTROLLER
@@ -2628,9 +2811,10 @@ pass3| 4 |  6   | 4 &lt;= 3 (No -&gt; Out)</pre>
       const hubView = document.getElementById('hubView');
       const fcView = document.getElementById('flowchartView');
       const nsView = document.getElementById('numsysView');
+      const cppView = document.getElementById('cppView');
 
       function switchView(targetView) {
-        [hubView, fcView, nsView].forEach(v => v.classList.remove('is-active-view'));
+        [hubView, fcView, nsView, cppView].forEach(v => v.classList.remove('is-active-view'));
         targetView.classList.add('is-active-view');
         window.scrollTo({ top: 0, behavior: 'instant' });
 
@@ -2650,6 +2834,10 @@ pass3| 4 |  6   | 4 &lt;= 3 (No -&gt; Out)</pre>
         switchView(nsView);
       });
 
+      document.getElementById('openCppCard').addEventListener('click', () => {
+        switchView(cppView);
+      });
+
       document.querySelectorAll('[data-back-hub]').forEach(btn => {
         btn.addEventListener('click', () => {
           if (document.fullscreenElement && document.exitFullscreen) {
@@ -2661,7 +2849,8 @@ pass3| 4 |  6   | 4 &lt;= 3 (No -&gt; Out)</pre>
 
       window.Platform = {
         isFlowchartActive: () => fcView.classList.contains('is-active-view'),
-        isNumSysActive: () => nsView.classList.contains('is-active-view')
+        isNumSysActive: () => nsView.classList.contains('is-active-view'),
+        isCppActive: () => cppView.classList.contains('is-active-view')
       };
     })();
 
