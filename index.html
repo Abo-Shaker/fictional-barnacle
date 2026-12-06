@@ -365,6 +365,34 @@
     border: 0;
   }
 
+  @media (max-width: 768px) {
+    #cppView {
+      padding: 66px 14px 40px;
+    }
+
+    .video-shell {
+      padding: 12px;
+      border-radius: 18px;
+    }
+
+    .video-frame-wrap {
+      padding-top: 0;
+      aspect-ratio: 9 / 16;
+      max-height: 74dvh;
+      margin: 0 auto;
+    }
+
+    .video-toolbar {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .drive-open-link {
+      justify-content: center;
+      width: 100%;
+    }
+  }
+
   .video-toolbar {
     display: flex;
     align-items: center;
